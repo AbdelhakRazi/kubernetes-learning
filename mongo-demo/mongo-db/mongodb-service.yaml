@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+spec:
+  selector:
+    app: mongodb # using label in template metadata of the pod to find the pod.
+  ports:
+  - protocol: TCP
+    port: 27017 # expose service at this port, can be different
+    targetPort: 27017 # pod port
